@@ -1,0 +1,18 @@
+<launch>
+	<node pkg="my_py_pkg" exec="number_publisher" name="number_publisher1">
+
+		<remap from="number" to="published_number" />
+		<!-- <param name="publish_rate" value="1.0" />
+		<param name="number" value="42" /> -->
+		
+		<param from="$(find-pkg-share my_robot_bringup)/config/number_app.yaml" />
+	</node>
+
+	<node pkg="my_py_pkg" exec="number_publisher" name="number_publisher2">
+
+		<remap from="/number" to="/published_number" />
+
+		<param name="publish_rate" value="2.0" />
+		<param name="number" value="31" />
+	</node>
+</launch>

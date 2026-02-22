@@ -1,0 +1,4 @@
+number_publisher1:
+  ros__parameters:
+    number: 6
+    publish_rate: 5.0
